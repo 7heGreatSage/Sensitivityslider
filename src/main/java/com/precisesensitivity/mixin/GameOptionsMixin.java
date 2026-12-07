@@ -1,6 +1,5 @@
 package com.precisesensitivity.mixin;
 
-import com.precisesensitivity.SensitivitySliderCallbacks;
 import net.minecraft.client.option.GameOptions;
 import net.minecraft.client.option.SimpleOption;
 import net.minecraft.text.Text;
@@ -26,18 +25,18 @@ public abstract class GameOptionsMixin {
         at = @At(value = "INVOKE", target = "Lnet/minecraft/client/option/GameOptions;load()V")
     )
     private void preciseSensitivity$replaceMouseSensitivityOption(CallbackInfo ci) {
-        this.mouseSensitivity = new SimpleOption<>(
+        this.mouseSensitivity = new SimpleOption<Double>(
             "options.sensitivity",
             SimpleOption.emptyTooltip(),
             (optionText, value) -> {
-                double percent = value * 200.0;
+                double percent = Math.round(value * 2000.0) / 10.0;
                 return Text.translatable(
                     "options.generic_value",
                     optionText,
                     Text.literal(String.format(Locale.ROOT, "%.1f%%", percent))
                 );
             },
-            SensitivitySliderCallbacks.INSTANCE,
+            SimpleOption.DoubleSliderCallbacks.INSTANCE,
             0.5,
             value -> {}
         );
