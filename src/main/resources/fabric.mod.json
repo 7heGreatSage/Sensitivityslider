@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "precise-sensitivity",
+  "version": "${version}",
+  "name": "Precise Sensitivity",
+  "description": "Displays mouse sensitivity with 0.1% decimal precision (e.g. 10.1% to 100.0% / 200.0%) and supports arrow-key fine adjustment.",
+  "authors": [
+    "Custom Mod"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "mixins": [
+    "precise-sensitivity.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  }
+}
